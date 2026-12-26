@@ -62,7 +62,7 @@ const anthropic = createAnthropic({
 })
 
 const result = await streamText({
-  model: anthropic("claude-3-sonnet"),
+  model: anthropic("claude-sonnet-5-6"),
   prompt: "Remember that my name is Alice",
   tools: supermemoryTools("YOUR_SUPERMEMORY_KEY")
 })
@@ -85,7 +85,7 @@ const infiniteChat = createAnthropic({
 })
 
 const result = await streamText({
-  model: infiniteChat("claude-3-sonnet"),
+  model: infiniteChat("claude-sonnet-5-6"),
   messages: [
     { role: "user", content: "What's my name?" }
   ]

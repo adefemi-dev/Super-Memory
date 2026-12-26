@@ -50,8 +50,8 @@ async function chatWithMemoryTool() {
   try {
     // Make initial request to Claude with memory tool
     const response = await anthropic.beta.messages.create({
-      model: 'claude-sonnet-4-5',
-      max_tokens: 2048,
+      model: 'claude-sonnet-5-6',
+      max_tokens: 8192,
       messages: messages,
       tools: [
         {
@@ -113,8 +113,8 @@ async function chatWithMemoryTool() {
       })
 
       const finalResponse = await anthropic.beta.messages.create({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 2048,
+        model: 'claude-sonnet-5-6',
+        max_tokens: 8192,
         messages: messages,
         tools: [
           {

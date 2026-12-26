@@ -84,8 +84,8 @@ const anthropic = new Anthropic({
 
 async function main() {
   const msg = await anthropic.messages.create({
-    model: "claude-sonnet-4-20250514",
-    max_tokens: 1024,
+    model: "claude-sonnet-5-6",
+    max_tokens: 8192,
     messages: [{ role: "user", content: "Hello, Claude" }],
   }, {
     // Using headers
