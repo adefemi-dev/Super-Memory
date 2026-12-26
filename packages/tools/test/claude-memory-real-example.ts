@@ -77,8 +77,8 @@ export async function realClaudeMemoryExample() {
 	console.log("📤 Making request to Claude API...")
 
 	const initialRequest = {
-		model: "claude-sonnet-4-5",
-		max_tokens: 2048,
+		model: "claude-sonnet-5-6",
+		max_tokens: 8192,
 		messages: [{
 			role: "user" as const,
 			content: "I'm working on a Python web scraper that keeps crashing with a timeout error. Here's the problematic function:\\n\\n```python\\ndef fetch_page(url, retries=3):\\n    for i in range(retries):\\n        try:\\n            response = requests.get(url, timeout=5)\\n            return response.text\\n        except requests.exceptions.Timeout:\\n            if i == retries - 1:\\n                raise\\n            time.sleep(1)\\n```\\n\\nPlease help me debug this."
@@ -135,8 +135,8 @@ export async function realClaudeMemoryExample() {
 		console.log("\\n📤 Sending tool results back to Claude...")
 
 		const followUpRequest = {
-			model: "claude-sonnet-4-5",
-			max_tokens: 2048,
+			model: "claude-sonnet-5-6",
+			max_tokens: 8192,
 			messages: [
 				...initialRequest.messages,
 				{
@@ -225,8 +225,8 @@ app.post('/chat-with-memory', async (req, res) => {
         'anthropic-beta': 'context-management-2025-06-27'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 2048,
+        model: 'claude-sonnet-5-6',
+        max_tokens: 8192,
         messages: [{ role: 'user', content: message }],
         tools: [{ type: 'memory_20250818', name: 'memory' }]
       })

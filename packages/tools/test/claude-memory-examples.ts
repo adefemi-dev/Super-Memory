@@ -190,8 +190,8 @@ const memoryToolDefinition = {
 
 async function chatWithMemory(userMessage: string) {
   const response = await anthropic.beta.messages.create({
-    model: 'claude-sonnet-4-5',
-    max_tokens: 2048,
+    model: 'claude-sonnet-5-6',
+    max_tokens: 8192,
     messages: [{ role: 'user', content: userMessage }],
     tools: [memoryToolDefinition],
     betas: ['context-management-2025-06-27']

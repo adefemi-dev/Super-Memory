@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const { messages } = await request.json()
 
   const result = await streamText({
-    model: anthropic('claude-3-sonnet-20240229'),
+    model: anthropic('claude-sonnet-5-6'),
     messages,
     tools: supermemoryTools(process.env.SUPERMEMORY_API_KEY!),
     system: `You are a helpful personal assistant. When users share information about themselves,
@@ -186,7 +186,7 @@ export async function POST(request: Request) {
   const { messages, userId, courseId } = await request.json()
 
   const result = await streamText({
-    model: anthropic('claude-3-haiku-20240307'),
+    model: anthropic('claude-haiku-5-5'),
     messages,
     tools: supermemoryTools(process.env.SUPERMEMORY_API_KEY!, {
       containerTags: [userId]
@@ -286,7 +286,7 @@ export async function POST(request: Request) {
   const { messages, repositoryId } = await request.json()
 
   const result = await streamText({
-    model: anthropic('claude-3-sonnet-20240229'),
+    model: anthropic('claude-sonnet-5-6'),
     messages,
     tools: {
       // Use individual tools for more control

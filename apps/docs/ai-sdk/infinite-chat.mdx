@@ -21,7 +21,7 @@ const infiniteChat = createAnthropic({
 })
 
 const result = await streamText({
-  model: infiniteChat("claude-3-sonnet"),
+  model: infiniteChat("claude-sonnet-5-6"),
   messages: [
     { role: "user", content: "Hello! Remember that I love TypeScript." }
   ]
@@ -61,7 +61,7 @@ const infiniteChat = createAnthropic({
 })
 
 const result = await streamText({
-  model: infiniteChat("claude-3-sonnet"),
+  model: infiniteChat("claude-sonnet-5-6"),
   messages: [...]
 })
 ```

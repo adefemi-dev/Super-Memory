@@ -48,7 +48,7 @@ Store new information:
 
 ```typescript
 const result = await streamText({
-  model: anthropic("claude-3-sonnet"),
+  model: anthropic("claude-sonnet-5-6"),
   prompt: "Remember that I'm allergic to peanuts",
   tools: supermemoryTools("API_KEY")
 })
@@ -98,7 +98,7 @@ const result = await streamText({
 
 // Combine with custom tools
 const result = await streamText({
-  model: anthropic("claude-3"),
+  model: anthropic("claude-sonnet-5-6"),
   prompt: "Help me with my calendar",
   tools: {
     searchMemories: searchMemoriesTool("API_KEY"),

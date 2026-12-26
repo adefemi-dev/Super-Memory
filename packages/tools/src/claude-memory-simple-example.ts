@@ -19,7 +19,7 @@ async function chatWithMemory(userMessage: string) {
   // Send message to Claude with memory tool
   const response = await anthropic.beta.messages.create({
     model: 'claude-sonnet-5-6',
-    max_tokens: 2048,
+    max_tokens: 8192,
     messages: [{ role: 'user', content: userMessage }],
     tools: [{ type: 'memory_20250818', name: 'memory' }],
     betas: ['context-management-2025-06-27'],
@@ -41,7 +41,7 @@ async function chatWithMemory(userMessage: string) {
   if (toolResults.length > 0) {
     const finalResponse = await anthropic.beta.messages.create({
       model: 'claude-sonnet-5-6',
-      max_tokens: 2048,
+      max_tokens: 8192,
       messages: [
         { role: 'user', content: userMessage },
         { role: 'assistant', content: response.content },
