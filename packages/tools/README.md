@@ -450,7 +450,7 @@ const memoryTool = createClaudeMemoryTool(process.env.SUPERMEMORY_API_KEY!, {
 async function chatWithMemory(userMessage: string) {
   // Send message to Claude with memory tool
   const response = await anthropic.beta.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-5-6',
     max_tokens: 2048,
     messages: [{ role: 'user', content: userMessage }],
     tools: [{ type: 'memory_20250818', name: 'memory' }],

@@ -20,7 +20,7 @@ sidebarTitle: "Optional Sidebar Title"  # Optional
 ---
 ```
 
-Example: @features/query-rewriting.mdx
+Example: @memory-api/features/query-rewriting.mdx
 
 ## Components
 
@@ -36,7 +36,7 @@ For collapsible sections:
 </Accordion>
 ```
 
-Example: @creation/supported-types.mdx
+Example: @memory-api/features/auto-multi-modal.mdx
 
 ### Notes and Warnings
 
@@ -52,7 +52,7 @@ For important information:
 </Warning>
 ```
 
-Example: @creation/adding-memories.mdx
+Example: @memory-api/creation/adding-memories.mdx
 
 ### Code Examples
 
@@ -81,4 +81,4 @@ client.method(
 </CodeGroup>
 ```
 
-Example: @essentials/authentication.mdx
+Example: @memory-api/overview.mdx

@@ -9,6 +9,10 @@ This is a **Turbo monorepo** containing multiple applications and shared package
 ### Applications (`apps/`)
 - **`web/`** - Next.js web application
 - **`mcp/`** - Model Context Protocol server
+- **`docs/`** - Documentation site content (`.mdx`)
+- **`browser-extension/`** - Browser extension
+- **`raycast-extension/`** - Raycast extension
+- **`memory-graph-playground/`** - Playground for the `memory-graph` package
 
 ## Development Commands
 
@@ -21,7 +25,7 @@ This is a **Turbo monorepo** containing multiple applications and shared package
 ### Web Application (`apps/web/`)
 - `bun run dev` - Start Next.js development server
 - `bun run build` - Build Next.js application
-- `bun run lint` - Run Next.js linting
+- `bun run lint` - Lint and fix with Biome
 
 ## Architecture Overview
 
@@ -34,8 +38,8 @@ This is a **Turbo monorepo** containing multiple applications and shared package
 - **Authentication**: Better Auth
 - **Monitoring**: Sentry
 
-### API Application (Primary Backend)
-The API serves as the core backend with these key features:
+### Supermemory API (external)
+The backend is not in this repository. The apps and packages here call it over HTTP.
 
 **Key API Routes**
 - `/v3/documents` - CRUD operations for documents/memories
@@ -45,14 +49,10 @@ The API serves as the core backend with these key features:
 - `/v3/analytics` - Usage analytics and reporting
 - `/api/auth/*` - Authentication endpoints
 
-### Web Application
-Next.js application providing user interface for:
-
 ## Key Libraries & Dependencies
 
 ### Shared Dependencies
 - `better-auth` - Authentication system with organization support
-- `drizzle-orm` - Database ORM
 - `zod` - Schema validation
 - `hono` - Web framework (API & MCP)
 - `@sentry/*` - Error monitoring
@@ -66,22 +66,11 @@ Next.js application providing user interface for:
 
 ## Development Workflow
 
-### Content Processing Pipeline
-All content goes through the `IngestContentWorkflow` which handles:
-- Content type detection and extraction
-- AI-powered summarization and automatic tagging
-- Vector embedding generation using Cloudflare AI
-- Chunking for semantic search optimization
-- Space relationship management
-
 ### Environment Configuration
 - Uses `wrangler.jsonc` for Cloudflare Workers configuration
 - Supports staging and production environments
-- Requires Cloudflare bindings: Hyperdrive (DB), AI, KV storage, Workflows
-- Cron triggers every 4 hours for connection imports
 
 ### Error Handling & Monitoring
-- HTTPException for consistent API error responses
 - Sentry integration with user and organization context
 - Custom logging that filters analytics noise
 
@@ -96,11 +85,6 @@ All content goes through the `IngestContentWorkflow` which handles:
 - Strict TypeScript configuration with `@total-typescript/tsconfig`
 - Type checking with `bun run check-types`
 - Cloudflare Workers type generation with `cf-typegen`
-
-### Database Management
-- Drizzle ORM with schema located in shared packages
-- Database migrations handled through Drizzle Kit
-- Schema types automatically generated and shared
 
 ## Security & Best Practices
 
